@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -18,6 +18,10 @@
             body {
                 display: flex;
                 gap: 20px;
+            }
+
+            button {
+                height: 50px;
             }
         </style>
     </head>
@@ -65,8 +69,58 @@
             </tr>
         </table>
 
-        <button onclick=""></button>
+        <button onclick="putNumber()">Добавить число</button>
 
-        <script src="main.js"></script>
+        <script>
+            const table = document.body.firstElementChild;
+
+            function getRandomNumber() {
+                return ~~(Math.random() * 100);
+            }
+
+            function paintCell(cell, value) {
+                cell.innerHTML = value;
+                if (value >= 50) {
+                    cell.style.backgroundColor = "orange";
+                }
+            }
+
+            function putNumber() {
+                let currentRow = table.rows[table.rows.length - 1];
+
+                if (
+                    currentRow.cells[currentRow.cells.length - 1].innerHTML !==
+                    ""
+                ) {
+                    table.firstElementChild.innerHTML += `
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    `;
+                    currentRow = table.rows[table.rows.length - 1];
+                }
+
+                for (const cell of currentRow.cells) {
+                    if (cell.innerHTML === "") {
+                        paintCell(cell, getRandomNumber());
+                        return;
+                    }
+                }
+            }
+
+            let index = 0;
+            const numbers = Array.from({ length: 30 }, getRandomNumber);
+
+            for (const row of table.rows) {
+                for (const cell of row.cells) {
+                    paintCell(cell, numbers[index++]);
+                }
+            }
+        </script>
     </body>
 </html>
